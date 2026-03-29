@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Game RBT</title>
+<style>
+  body { text-align:center; font-family:Arial; background:#e8f7ff; }
+  canvas { background:white; border:3px solid black; }
+</style>
+</head>
+<body>
+
+<h3>🎮 Mini Game RBT</h3>
+<p>Gerakkan watak → pergi checkpoint</p>
+
+<canvas id="game" width="350" height="400"></canvas>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+let player = { x:50, y:50, size:20 };
+let checkpoint = { x:250, y:300, size:25 };
+
+let questions = [
+"Apa maksud RBT?",
+"Contoh bahan bukan logam?",
+"Alat potong kayu?",
+"Fungsi lakaran?",
+"Tenaga boleh diperbaharui?",
+"Apa itu prototaip?",
+"Alat ukur panjang?",
+"Contoh bahan logam?",
+"Apa itu inovasi?",
+"Fungsi gear?"
+];
+
+let answers = [
+"Rekabentuk dan Teknologi",
+"Plastik",
+"Gergaji",
+"Idea",
+"Solar",
+"Model awal",
+"Pembaris",
+"Besi",
+"Penambahbaikan",
+"Gerakan"
+];
+
+let index = 0;
+
+// TOUCH CONTROL (MOBILE)
+canvas.addEventListener("touchmove", e=>{
+  let rect = canvas.getBoundingClientRect();
+  player.x = e.touches[0].clientX - rect.left;
+  player.y = e.touches[0].clientY - rect.top;
+});
+
+function check(){
+  let dx = player.x - checkpoint.x;
+  let dy = player.y - checkpoint.y;
+  let dist = Math.sqrt(dx*dx + dy*dy);
+
+  if(dist < 30){
+    let ans = prompt(questions[index]);
+    if(ans && ans.toLowerCase().includes(answers[index].toLowerCase())){
+      alert("✅ Betul!");
+    } else {
+      alert("❌ Salah: " + answers[index]);
+    }
+
+    index++;
+    if(index >= questions.length){
+      alert("🎉 Tamat!");
+      index = 0;
+    }
+
+    checkpoint.x = Math.random()*300;
+    checkpoint.y = Math.random()*350;
+  }
+}
+
+function draw(){
+  ctx.clearRect(0,0,350,400);
+
+  ctx.fillStyle="blue";
+  ctx.fillRect(player.x, player.y, player.size, player.size);
+
+  ctx.fillStyle="red";
+  ctx.fillRect(checkpoint.x, checkpoint.y, checkpoint.size, checkpoint.size);
+}
+
+function loop(){
+  check();
+  draw();
+  requestAnimationFrame(loop);
+}
+
+loop();
+</script>
+
+</body>
+</html>
